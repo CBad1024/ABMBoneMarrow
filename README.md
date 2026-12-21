@@ -34,7 +34,7 @@ For each replicate the model writes, to `ABMBoneMarrow/output/act:<n>_in:<n>_ex:
 
 **Simulation** (Java, with HAL in this repo):
 
-1. Open the project in IntelliJ IDEA following the [HAL setup guide](https://halloworld.org/setup.html).
+1. Open the project in IntelliJ IDEA following the [HAL setup guide](https://halloworld.org/setup.html). Compiled libraries are not stored in this repo (`*.jar` is git-ignored), so add the LWJGL jars that HAL's graphics need, as the guide describes, and `HalColorSchemes.jar` from the [HAL repo](https://github.com/MathOnco/HAL).
 2. Run `ABMBoneMarrow.GridLattice`. A window shows the cells and CXCL9 as it goes (set `VISUALS = false` to turn the display off).
 3. Change the scenario in the `experimentsList` block at the top of `GridLattice.java`.
 
