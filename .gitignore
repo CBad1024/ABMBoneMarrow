@@ -9,6 +9,7 @@
 !*.md
 !LICENSE
 !CITATION.cff
+!pom.xml
 !FrameworkPresentation.pdf
 !what_is_hybrid_modeliing.png
 !ABMBoneMarrow/src/*
@@ -25,3 +26,6 @@ ABMBoneMarrow/.DS_Store
 .DS_Store
 *.gif
 *.zip
+
+# Maven
+target/

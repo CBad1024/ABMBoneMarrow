@@ -32,11 +32,14 @@ For each replicate the model writes, to `ABMBoneMarrow/output/act:<n>_in:<n>_ex:
 
 ## Running it
 
-**Simulation** (Java, with HAL in this repo):
+**Simulation** (Java 17+ and [Maven](https://maven.apache.org/)). HAL's source is in this repo, and Maven downloads the graphics libraries (LWJGL, with the right natives for your OS) on the first build. No jar files are stored in the repo.
 
-1. Open the project in IntelliJ IDEA following the [HAL setup guide](https://halloworld.org/setup.html). Compiled libraries are not stored in this repo (`*.jar` is git-ignored), so add the LWJGL jars that HAL's graphics need, as the guide describes, and `HalColorSchemes.jar` from the [HAL repo](https://github.com/MathOnco/HAL).
-2. Run `ABMBoneMarrow.GridLattice`. A window shows the cells and CXCL9 as it goes (set `VISUALS = false` to turn the display off).
-3. Change the scenario in the `experimentsList` block at the top of `GridLattice.java`.
+```bash
+mvn compile                                   # builds HAL and the model
+mvn exec:java                                 # runs ABMBoneMarrow.GridLattice
+```
+
+A window shows the cells and CXCL9 as the run goes. Set `VISUALS = false` to turn the display off, and change the scenario in the `experimentsList` block at the top of `GridLattice.java`. Output is written under `ABMBoneMarrow/output/`, relative to the repo root. In IntelliJ IDEA, open the folder and import it as a Maven project, then run `ABMBoneMarrow.GridLattice`. For other ways to set up HAL, see the [HAL setup guide](https://halloworld.org/setup.html).
 
 **ODE fit and plots** (Python):
 
@@ -53,6 +56,7 @@ python data_analysis.py
 ```
 ABMBoneMarrow/GridLattice.java     the model: cell types, CXCL9 field, therapy, main loop
 ABMBoneMarrow/src/                 ODE fitting and plotting (Python)
+pom.xml                            Maven build (HAL and the model, LWJGL dependencies)
 HAL/                               Hybrid Agent Library, used as is
 Examples/, Testing/                HAL's own examples and tests
 HAL_README.md                      the original HAL README
