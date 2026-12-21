@@ -95,7 +95,7 @@ enum Chemokine {
     }
 }
 
-class GridLattice extends AgentGrid2D<AgentLattice> {
+public class GridLattice extends AgentGrid2D<AgentLattice> {
 
     int timeStep = 0; // initial timestep
 

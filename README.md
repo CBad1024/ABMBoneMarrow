@@ -35,8 +35,7 @@ For each replicate the model writes, to `ABMBoneMarrow/output/act:<n>_in:<n>_ex:
 **Simulation** (Java 17+ and [Maven](https://maven.apache.org/)). HAL's source is in this repo, and Maven downloads the graphics libraries (LWJGL, with the right natives for your OS) on the first build. No jar files are stored in the repo.
 
 ```bash
-mvn compile                                   # builds HAL and the model
-mvn exec:java                                 # runs ABMBoneMarrow.GridLattice
+mvn compile exec:java        # builds HAL and the model, then runs ABMBoneMarrow.GridLattice
 ```
 
 A window shows the cells and CXCL9 as the run goes. Set `VISUALS = false` to turn the display off, and change the scenario in the `experimentsList` block at the top of `GridLattice.java`. Output is written under `ABMBoneMarrow/output/`, relative to the repo root. In IntelliJ IDEA, open the folder and import it as a Maven project, then run `ABMBoneMarrow.GridLattice`. For other ways to set up HAL, see the [HAL setup guide](https://halloworld.org/setup.html).
