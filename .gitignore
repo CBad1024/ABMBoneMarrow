@@ -29,3 +29,6 @@ ABMBoneMarrow/.DS_Store
 
 # Maven
 target/
+
+# README images (rendered from a model run)
+!docs/images/*
